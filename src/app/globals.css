@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #fff7ed;
+  --surface: #ffffff;
+  --surface-muted: #fff3e7;
+  --input: #ffffff;
+  --text: #1f2937;
+  --muted: #64748b;
+  --border: #fed7aa;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #100b08;
+  --surface: #1f1713;
+  --surface-muted: #2a1d17;
+  --input: #160f0c;
+  --text: #fff7ed;
+  --muted: #cbd5e1;
+  --border: #4a2f22;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: rgba(234, 88, 12, 0.25);
+}

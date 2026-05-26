@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - FoodOrder</title>
+    
+    <!-- CSS -->
+    <link rel="../css/style.css" href="css/style.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dark.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="../index.html">
+                        <i class="fas fa-utensils"></i>
+                        <span>FoodOrder Admin</span>
+                    </a>
+                </div>
+                
+                <div class="header-controls">
+                    <button class="lang-btn" id="langBtn">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLang">PT</span>
+                    </button>
+                    <button class="theme-btn" id="themeBtn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="user-menu">
+                        <span id="userName">Admin</span>
+                        <a href="../login.html" class="btn btn-outline btn-sm">Sair</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content admin-page">
+        <div class="container">
+            <div class="admin-container">
+                <!-- Sidebar -->
+                <aside class="admin-sidebar">
+                    <h3>Painel</h3>
+                    <ul>
+                        <li><a href="dashboard.html" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                        <li><a href="orders.php"><i class="fas fa-receipt"></i> Pedidos</a></li>
+                        <li><a href="restaurants.php"><i class="fas fa-store"></i> Restaurantes</a></li>
+                        <li><a href="products.php"><i class="fas fa-utensils"></i> Produtos</a></li>
+                        <li><a href="users.php"><i class="fas fa-users"></i> Usuários</a></li>
+                        <li><a href="reports.php"><i class="fas fa-chart-bar"></i> Relatórios</a></li>
+                    </ul>
+                </aside>
+                
+                <!-- Conteúdo Principal -->
+                <div class="admin-content">
+                    <h1>Painel de Controle</h1>
+                    
+                    <!-- Estatísticas -->
+                    <div class="admin-stats" id="statsContainer">
+                        <div class="text-center" style="padding: 20px;">
+                            <i class="fas fa-spinner fa-spin"></i> Carregando...
+                        </div>
+                    </div>
+                    
+                    <!-- Pedidos Recentes -->
+                    <div class="mt-3">
+                        <h2>Pedidos Recentes</h2>
+                        <div class="table-responsive">
+                            <table id="recentOrdersTable">
+                                <thead>
+                                    <tr>
+                                        <th>Pedido</th>
+                                        <th>Cliente</th>
+                                        <th>Restaurante</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Data</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="6" class="text-center">Carregando...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Exportar Dados -->
+                    <div class="mt-3">
+                        <h2>Exportar Dados</h2>
+                        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                            <a href="../../backend/api/export.php?action=orders&format=csv" class="btn btn-outline">
+                                <i class="fas fa-file-csv"></i> Exportar Pedidos (CSV)
+                            </a>
+                            <a href="../../backend/api/export.php?action=products&format=csv" class="btn btn-outline">
+                                <i class="fas fa-file-csv"></i> Exportar Produtos (CSV)
+                            </a>
+                            <a href="../../backend/api/export.php?action=restaurants&format=csv" class="btn btn-outline">
+                                <i class="fas fa-file-csv"></i> Exportar Restaurantes (CSV)
+                            </a>
+                            <a href="../../backend/api/export.php?action=users&format=csv" class="btn btn-outline">
+                                <i class="fas fa-file-csv"></i> Exportar Usuários (CSV)
+                            </a>
+                            <a href="../../backend/api/export.php?action=revenue&format=csv" class="btn btn-outline">
+                                <i class="fas fa-file-csv"></i> Relatório de Faturamento
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Scripts -->
+    <script src="../js/i18n.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        const API_URL = '../../backend/api/';
+        
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Verificar se é admin
+            const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            
+            if (!user || user.user_type !== 'admin') {
+                alert('Acesso negado. Apenas administradores podem acessar esta página.');
+                window.location.href = '../login.html';
+                return;
+            }
+            
+            // Carregar estatísticas e pedidos
+            await loadStats();
+            await loadRecentOrders();
+        });
+        
+        async function loadStats() {
+            try {
+                const response = await fetch(API_URL + 'orders.php?action=stats');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const stats = data.stats;
+                    const container = document.getElementById('statsContainer');
+                    
+                    container.innerHTML = `
+                        <div class="stat-card">
+                            <div class="number">${stats.total || 0}</div>
+                            <div class="label">Total de Pedidos</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">${stats.today || 0}</div>
+                            <div class="label">Pedidos Hoje</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">R$ ${parseFloat(stats.revenue || 0).toFixed(2).replace('.', ',')}</div>
+                            <div class="label">Faturamento Total</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">${stats.by_status?.pending || 0}</div>
+                            <div class="label">Pendentes</div>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+        
+        async function loadRecentOrders() {
+            try {
+                const response = await fetch(API_URL + 'orders.php?action=list&limit=10');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const tbody = document.querySelector('#recentOrdersTable tbody');
+                    
+                    if (data.orders.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="6" class="text-center">Nenhum pedido encontrado</td></tr>';
+                        return;
+                    }
+                    
+                    tbody.innerHTML = data.orders.map(order => `
+                        <tr>
+                            <td>#${order.order_number}</td>
+                            <td>${order.user_name}</td>
+                            <td>${order.restaurant_name}</td>
+                            <td>R$ ${parseFloat(order.total).toFixed(2).replace('.', ',')}</td>
+                            <td><span class="order-status ${order.order_status}">${getStatusLabel(order.order_status)}</span></td>
+                            <td>${formatDate(order.created_at)}</td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading orders:', error);
+            }
+        }
+        
+        function getStatusLabel(status) {
+            const labels = {
+                'pending': 'Pendente',
+                'confirmed': 'Confirmado',
+                'preparing': 'Preparando',
+                'delivering': 'Saiu para Entrega',
+                'delivered': 'Entregue',
+                'cancelled': 'Cancelado'
+            };
+            return labels[status] || status;
+        }
+        
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('pt-BR') + ' ' + date.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baixar Projeto - FoodOrder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        
+        .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+        
+        .download-btn i {
+            margin-right: 10px;
+            font-size: 22px;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .info-box li {
+            padding: 8px 0;
+            color: #555;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .info-box li:last-child {
+            border-bottom: none;
+        }
+        
+        .info-box li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .file-info {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #1976d2;
+            font-weight: 600;
+        }
+        
+        .steps {
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        .steps h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .step {
+            display: flex;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+        
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            color: #555;
+        }
+        
+        .step-content strong {
+            display: block;
+            color: #333;
+            margin-bottom: 5px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🍕</div>
+        <h1>Sistema FoodOrder</h1>
+        <p class="subtitle">Sistema Completo de Pedidos de Comida Online</p>
+        
+        <div class="file-info">
+            <i class="fas fa-file-archive"></i> Arquivo: food-ordering-system.zip (65 KB)
+        </div>
+        
+        <a href="food-ordering-system.zip" class="download-btn" download>
+            <i class="fas fa-download"></i> Baixar Projeto ZIP
+        </a>
+        
+        <div class="info-box">
+            <h3><i class="fas fa-check-circle"></i> O que está incluído:</h3>
+            <ul>
+                <li>Frontend completo (HTML, CSS, JavaScript)</li>
+                <li>Backend em PHP (API RESTful)</li>
+                <li>Banco de dados MySQL (7 tabelas)</li>
+                <li>Sistema de autenticação</li>
+                <li>Modo claro e escuro</li>
+                <li>Múltiplos idiomas (PT/EN)</li>
+                <li>Exportação de relatórios CSV</li>
+                <li>Painel administrativo</li>
+                <li>Documentação completa</li>
+            </ul>
+        </div>
+        
+        <div class="steps">
+            <h3>📖 Como usar:</h3>
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <strong>Baixe e extraia o ZIP</strong>
+                    Extraia o arquivo em qualquer pasta do seu computador
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <strong>Instale XAMPP</strong>
+                    Baixe em: https://www.apachefriends.org/
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <strong>Copie para htdocs</strong>
+                    Copie a pasta para: C:\xampp\htdocs\
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <strong>Crie o banco de dados</strong>
+                    Importe o arquivo schema.sql no phpMyAdmin
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <strong>Acesse o sistema</strong>
+                    Abra: http://localhost/foodorder/frontend/
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-box" style="background: #fff3cd; margin-top: 20px;">
+            <h3 style="color: #856404;"><i class="fas fa-info-circle"></i> Contas de Demonstração:</h3>
+            <p style="color: #856404; margin-bottom: 10px;"><strong>Administrador:</strong></p>
+            <p style="color: #856404;">E-mail: admin@foodorder.com<br>Senha: admin123</p>
+            <p style="color: #856404; margin: 15px 0 10px;"><strong>Cliente:</strong></p>
+            <p style="color: #856404;">E-mail: joao.silva@email.com<br>Senha: cliente123</p>
+        </div>
+        
+        <p style="margin-top: 30px; color: #888; font-size: 14px;">
+            📚 Consulte o arquivo <strong>INSTALACAO.md</strong> para instruções detalhadas
+        </p>
+    </div>
+</body>
+</html>

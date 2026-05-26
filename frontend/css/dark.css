@@ -1,0 +1,138 @@
+/**
+ * Estilos para Modo Escuro
+ * Sistema de Pedidos de Comida Online
+ */
+
+/* ============================================
+   MODO ESCURO (Dark Mode)
+   ============================================ */
+body.dark-mode {
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-tertiary: #0f3460;
+    
+    --text-primary: #eaeaea;
+    --text-secondary: #b0b0b0;
+    --text-light: #ffffff;
+    
+    --border-color: #3a3a5a;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 8px rgba(0,0,0,0.4);
+    --shadow-lg: 0 8px 16px rgba(0,0,0,0.5);
+}
+
+/* Ajustes específicos para modo escuro */
+body.dark-mode .header {
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+body.dark-mode .search-bar {
+    background-color: var(--bg-tertiary);
+}
+
+body.dark-mode .search-bar input {
+    color: var(--text-primary);
+}
+
+body.dark-mode .search-bar input::placeholder {
+    color: var(--text-secondary);
+}
+
+body.dark-mode .nav-link {
+    color: var(--text-primary);
+}
+
+body.dark-mode .category-card,
+body.dark-mode .restaurant-card,
+body.dark-mode .product-card {
+    background-color: var(--bg-secondary);
+}
+
+body.dark-mode .category-card span,
+body.dark-mode .restaurant-info h3,
+body.dark-mode .product-info h3 {
+    color: var(--text-primary);
+}
+
+body.dark-mode .restaurant-info p,
+body.dark-mode .product-info p,
+body.dark-mode .restaurant-meta,
+body.dark-mode .step p {
+    color: var(--text-secondary);
+}
+
+body.dark-mode .modal-content {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+body.dark-mode .modal-content h2 {
+    color: var(--text-primary);
+}
+
+body.dark-mode .form-group label {
+    color: var(--text-primary);
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group select,
+body.dark-mode .form-group textarea {
+    background-color: var(--bg-tertiary);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+body.dark-mode .form-group input:focus,
+body.dark-mode .form-group select:focus,
+body.dark-mode .form-group textarea:focus {
+    border-color: var(--primary-color);
+}
+
+body.dark-mode .how-it-works {
+    background-color: var(--bg-secondary);
+}
+
+body.dark-mode .step-icon {
+    background-color: var(--primary-color);
+}
+
+body.dark-mode .footer {
+    background-color: #0f0f1a;
+}
+
+body.dark-mode .lang-btn,
+body.dark-mode .theme-btn {
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+body.dark-mode .lang-btn:hover,
+body.dark-mode .theme-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+body.dark-mode .btn-outline {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+body.dark-mode .btn-outline:hover {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+/* Ícone do sol para modo claro */
+body.dark-mode .theme-btn i::before {
+    content: "\f185"; /* fa-sun */
+}
+
+/* Animação suave na transição */
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+* {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}

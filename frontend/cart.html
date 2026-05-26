@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - FoodOrder</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-utensils"></i>
+                        <span>FoodOrder</span>
+                    </a>
+                </div>
+                
+                <nav class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link" data-i18n="home">Início</a>
+                    <a href="menu.html" class="nav-link" data-i18n="menu">Cardápio</a>
+                    <a href="cart.html" class="nav-link cart-link active">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span data-i18n="cart">Carrinho</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <a href="orders.html" class="nav-link" id="ordersLink" style="display: none;">
+                        <i class="fas fa-receipt"></i>
+                        <span data-i18n="orders">Pedidos</span>
+                    </a>
+                    <a href="admin/dashboard.html" class="nav-link" id="adminLink" style="display: none;">
+                        <i class="fas fa-cog"></i>
+                        <span data-i18n="admin">Admin</span>
+                    </a>
+                </nav>
+                
+                <div class="header-controls">
+                    <button class="lang-btn" id="langBtn">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLang">PT</span>
+                    </button>
+                    <button class="theme-btn" id="themeBtn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="user-menu" id="userMenu">
+                        <button class="btn btn-outline" id="loginBtn" data-i18n="login">Entrar</button>
+                        <div class="user-info" id="userInfo" style="display: none;">
+                            <span id="userName">Usuário</span>
+                            <button class="btn btn-outline btn-sm" id="logoutBtn" data-i18n="logout">Sair</button>
+                        </div>
+                    </div>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content cart-page">
+        <div class="container">
+            <h1 data-i18n="cart_title">Seu Carrinho</h1>
+            
+            <div class="cart-container">
+                <!-- Itens do Carrinho -->
+                <div class="cart-items" id="cartItems">
+                    <!-- Itens serão carregados via JavaScript -->
+                </div>
+                
+                <!-- Resumo do Carrinho -->
+                <div class="cart-summary" id="cartSummary">
+                    <!-- Resumo será carregado via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 FoodOrder. <span data-i18n="all_rights">Todos os direitos reservados.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Scripts -->
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Renderizar carrinho
+            Cart.render();
+        });
+        
+        // Funções globais para os botões do carrinho
+        window.Cart = Cart;
+    </script>
+</body>
+</html>

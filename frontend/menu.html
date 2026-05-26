@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio - FoodOrder</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-utensils"></i>
+                        <span>FoodOrder</span>
+                    </a>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Buscar pratos...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <nav class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link" data-i18n="home">Início</a>
+                    <a href="menu.html" class="nav-link active" data-i18n="menu">Cardápio</a>
+                    <a href="cart.html" class="nav-link cart-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span data-i18n="cart">Carrinho</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <a href="orders.html" class="nav-link" id="ordersLink" style="display: none;">
+                        <i class="fas fa-receipt"></i>
+                        <span data-i18n="orders">Pedidos</span>
+                    </a>
+                    <a href="admin/dashboard.html" class="nav-link" id="adminLink" style="display: none;">
+                        <i class="fas fa-cog"></i>
+                        <span data-i18n="admin">Admin</span>
+                    </a>
+                </nav>
+                
+                <div class="header-controls">
+                    <button class="lang-btn" id="langBtn">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLang">PT</span>
+                    </button>
+                    <button class="theme-btn" id="themeBtn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="user-menu" id="userMenu">
+                        <button class="btn btn-outline" id="loginBtn" data-i18n="login">Entrar</button>
+                        <div class="user-info" id="userInfo" style="display: none;">
+                            <span id="userName">Usuário</span>
+                            <button class="btn btn-outline btn-sm" id="logoutBtn" data-i18n="logout">Sair</button>
+                        </div>
+                    </div>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="menu-header">
+                <h1 data-i18n="menu">Cardápio</h1>
+                
+                <!-- Filtros -->
+                <div class="menu-filters">
+                    <div class="filter-group">
+                        <label data-i18n="category">Categoria</label>
+                        <select id="categoryFilter">
+                            <option value="">Todas</option>
+                            <option value="italiana">Italiana</option>
+                            <option value="americana">Americana</option>
+                            <option value="japonesa">Japonesa</option>
+                            <option value="saudavel">Saudável</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Restaurante</label>
+                        <select id="restaurantFilter">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Preferências</label>
+                        <div class="checkbox-group">
+                            <label>
+                                <input type="checkbox" id="vegetarianFilter">
+                                <span data-i18n="vegetarian">Vegetariano</span>
+                            </label>
+                            <label>
+                                <input type="checkbox" id="availableFilter" checked>
+                                <span data-i18n="available">Disponível</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Lista de Restaurantes -->
+            <section class="restaurants-section">
+                <h2 data-i18n="restaurants">Restaurantes</h2>
+                <div class="restaurants-grid" id="restaurantsGrid">
+                    <!-- Restaurantes serão carregados via JavaScript -->
+                </div>
+            </section>
+            
+            <!-- Lista de Produtos -->
+            <section class="products-section mt-3">
+                <h2 data-i18n="featured_dishes">Todos os Pratos</h2>
+                <div class="products-grid" id="productsGrid">
+                    <div class="text-center" style="grid-column: 1/-1; padding: 60px;">
+                        <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary-color);"></i>
+                        <p class="mt-2" data-i18n="loading">Carregando...</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FoodOrder</h3>
+                    <p data-i18n="footer_desc">O melhor sistema de pedidos de comida online.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="quick_links">Links Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html" data-i18n="home">Início</a></li>
+                        <li><a href="menu.html" data-i18n="menu">Cardápio</a></li>
+                        <li><a href="cart.html" data-i18n="cart">Carrinho</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="contact">Contato</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> (11) 1234-5678</li>
+                        <li><i class="fas fa-envelope"></i> contato@foodorder.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FoodOrder. <span data-i18n="all_rights">Todos os direitos reservados.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Scripts -->
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        const API_URL = '../backend/api/';
+        
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Carregar restaurantes
+            await loadRestaurants();
+            
+            // Carregar produtos
+            await loadProducts();
+            
+            // Configurar filtros
+            setupFilters();
+            
+            // Configurar busca
+            const searchParams = new URLSearchParams(window.location.search);
+            const query = searchParams.get('q');
+            if (query) {
+                document.getElementById('searchInput').value = query;
+                await searchProducts(query);
+            }
+        });
+        
+        async function loadRestaurants() {
+            try {
+                const response = await fetch(API_URL + 'restaurants.php?action=list&status=active');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const grid = document.getElementById('restaurantsGrid');
+                    const filter = document.getElementById('restaurantFilter');
+                    
+                    grid.innerHTML = data.restaurants.map(r => `
+                        <div class="restaurant-card" onclick="filterByRestaurant(${r.id})">
+                            <div class="restaurant-image">
+                                <img src="${r.image_url}" alt="${r.name}">
+                            </div>
+                            <div class="restaurant-info">
+                                <h3>${r.name}</h3>
+                                <p>${r.cuisine_type}</p>
+                                <div class="restaurant-meta">
+                                    <span class="restaurant-rating">
+                                        <i class="fas fa-star"></i> ${r.rating}
+                                    </span>
+                                    <span><i class="fas fa-clock"></i> ${r.delivery_time_min}-${r.delivery_time_max} min</span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                    
+                    // Popular filtro de restaurantes
+                    data.restaurants.forEach(r => {
+                        const option = document.createElement('option');
+                        option.value = r.id;
+                        option.textContent = r.name;
+                        filter.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+        
+        async function loadProducts() {
+            try {
+                const response = await fetch(API_URL + 'products.php?action=list&available=true');
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayProducts(data.products);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+        
+        async function searchProducts(query) {
+            try {
+                const response = await fetch(API_URL + `products.php?action=search&q=${encodeURIComponent(query)}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayProducts(data.products);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+        
+        function displayProducts(products) {
+            const grid = document.getElementById('productsGrid');
+            
+            if (products.length === 0) {
+                grid.innerHTML = `
+                    <div class="text-center" style="grid-column: 1/-1; padding: 60px;">
+                        <i class="fas fa-search" style="font-size: 3rem; color: var(--text-secondary);"></i>
+                        <p class="mt-2" data-i18n="no_results">Nenhum produto encontrado</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="${p.image_url}" alt="${p.name}">
+                        <div class="product-badges">
+                            ${p.is_vegetarian ? '<span class="badge badge-vegetarian">Veg</span>' : ''}
+                            ${p.is_spicy ? '<span class="badge badge-spicy">Picante</span>' : ''}
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>${p.name}</h3>
+                        <p>${p.description || ''}</p>
+                        <p style="font-size: 0.875rem; color: var(--text-secondary);">${p.restaurant_name}</p>
+                        <div class="product-footer">
+                            <span class="product-price">R$ ${parseFloat(p.price).toFixed(2).replace('.', ',')}</span>
+                            <button class="btn-add-cart" 
+                                    data-id="${p.id}"
+                                    data-name="${p.name}"
+                                    data-price="${p.price}"
+                                    data-image="${p.image_url}"
+                                    data-restaurant-id="${p.restaurant_id}"
+                                    data-restaurant-name="${p.restaurant_name}">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Reconfigurar botões
+            document.querySelectorAll('.btn-add-cart').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    Cart.addItem({
+                        id: btn.getAttribute('data-id'),
+                        name: btn.getAttribute('data-name'),
+                        price: btn.getAttribute('data-price'),
+                        image_url: btn.getAttribute('data-image'),
+                        restaurant_id: btn.getAttribute('data-restaurant-id'),
+                        restaurant_name: btn.getAttribute('data-restaurant-name')
+                    });
+                });
+            });
+        }
+        
+        function setupFilters() {
+            const filters = ['categoryFilter', 'restaurantFilter', 'vegetarianFilter', 'availableFilter'];
+            
+            filters.forEach(filterId => {
+                const filter = document.getElementById(filterId);
+                if (filter) {
+                    filter.addEventListener('change', applyFilters);
+                }
+            });
+        }
+        
+        async function applyFilters() {
+            const category = document.getElementById('categoryFilter').value;
+            const restaurant = document.getElementById('restaurantFilter').value;
+            const vegetarian = document.getElementById('vegetarianFilter').checked;
+            const available = document.getElementById('availableFilter').checked;
+            
+            let url = API_URL + 'products.php?action=list';
+            url += `&available=${available}`;
+            
+            if (category) url += `&category=${category}`;
+            if (restaurant) url += `&restaurant_id=${restaurant}`;
+            if (vegetarian) url += '&vegetarian=true';
+            
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayProducts(data.products);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+        
+        function filterByRestaurant(restaurantId) {
+            document.getElementById('restaurantFilter').value = restaurantId;
+            applyFilters();
+        }
+    </script>
+</body>
+</html>

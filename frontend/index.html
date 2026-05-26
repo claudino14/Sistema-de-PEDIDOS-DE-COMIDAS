@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FoodOrder - Sistema de Pedidos de Comida Online">
+    <title>FoodOrder - Pedidos de Comida Online</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Ícones (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header / Navbar -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-utensils"></i>
+                        <span>FoodOrder</span>
+                    </a>
+                </div>
+                
+                <!-- Busca -->
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Buscar restaurantes ou pratos...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <!-- Menu de navegação -->
+                <nav class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link active" data-i18n="home">Início</a>
+                    <a href="menu.html" class="nav-link" data-i18n="menu">Cardápio</a>
+                    <a href="cart.html" class="nav-link cart-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span data-i18n="cart">Carrinho</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <a href="orders.html" class="nav-link" id="ordersLink" style="display: none;">
+                        <i class="fas fa-receipt"></i>
+                        <span data-i18n="orders">Pedidos</span>
+                    </a>
+                    <a href="admin/dashboard.html" class="nav-link" id="adminLink" style="display: none;">
+                        <i class="fas fa-cog"></i>
+                        <span data-i18n="admin">Admin</span>
+                    </a>
+                </nav>
+                
+                <!-- Controles -->
+                <div class="header-controls">
+                    <!-- Alternar idioma -->
+                    <button class="lang-btn" id="langBtn">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLang">PT</span>
+                    </button>
+                    
+                    <!-- Alternar tema -->
+                    <button class="theme-btn" id="themeBtn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    
+                    <!-- Botão de usuário -->
+                    <div class="user-menu" id="userMenu">
+                        <button class="btn btn-outline" id="loginBtn" data-i18n="login">Entrar</button>
+                        <div class="user-info" id="userInfo" style="display: none;">
+                            <span id="userName">Usuário</span>
+                            <button class="btn btn-outline btn-sm" id="logoutBtn" data-i18n="logout">Sair</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu mobile -->
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <h1 data-i18n="hero_title">Peça sua comida favorita agora!</h1>
+                <p data-i18n="hero_subtitle">Os melhores restaurantes entregando na sua porta</p>
+                <div class="hero-buttons">
+                    <a href="menu.html" class="btn btn-primary btn-lg" data-i18n="view_menu">Ver Cardápio</a>
+                    <a href="register.html" class="btn btn-outline btn-lg" data-i18n="get_started">Começar Agora</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600" alt="Comida Deliciosa">
+            </div>
+        </section>
+
+        <!-- Categorias -->
+        <section class="categories-section" id="categoriesSection">
+            <div class="container">
+                <h2 data-i18n="categories">Categorias</h2>
+                <div class="categories-grid">
+                    <div class="category-card" data-category="italiana">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=200" alt="Italiana">
+                        <span data-i18n="italian">Italiana</span>
+                    </div>
+                    <div class="category-card" data-category="americana">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200" alt="Americana">
+                        <span data-i18n="american">Americana</span>
+                    </div>
+                    <div class="category-card" data-category="japonesa">
+                        <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=200" alt="Japonesa">
+                        <span data-i18n="japanese">Japonesa</span>
+                    </div>
+                    <div class="category-card" data-category="saudavel">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=200" alt="Saudável">
+                        <span data-i18n="healthy">Saudável</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Restaurantes -->
+        <section class="restaurants-section" id="restaurantsSection">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-i18n="restaurants">Restaurantes</h2>
+                    <a href="menu.html" class="view-all" data-i18n="view_all">Ver todos</a>
+                </div>
+                <div class="restaurants-grid" id="restaurantsGrid">
+                    <!-- Restaurantes serão carregados via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Destaques -->
+        <section class="featured-section" id="featuredSection">
+            <div class="container">
+                <h2 data-i18n="featured_dishes">Pratos em Destaque</h2>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Produtos serão carregados via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Como Funciona -->
+        <section class="how-it-works" id="howItWorks">
+            <div class="container">
+                <h2 data-i18n="how_it_works">Como Funciona</h2>
+                <div class="steps-grid">
+                    <div class="step">
+                        <div class="step-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3 data-i18n="step1_title">Escolha</h3>
+                        <p data-i18n="step1_desc">Selecione seu restaurante e pratos favoritos</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">
+                            <i class="fas fa-cart-plus"></i>
+                        </div>
+                        <h3 data-i18n="step2_title">Adicione</h3>
+                        <p data-i18n="step2_desc">Adicione itens ao seu carrinho</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3 data-i18n="step3_title">Pagamento</h3>
+                        <p data-i18n="step3_desc">Escolha a forma de pagamento</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3 data-i18n="step4_title">Receba</h3>
+                        <p data-i18n="step4_desc">Aguarde a entrega na sua casa</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FoodOrder</h3>
+                    <p data-i18n="footer_desc">O melhor sistema de pedidos de comida online da região.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="quick_links">Links Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html" data-i18n="home">Início</a></li>
+                        <li><a href="menu.html" data-i18n="menu">Cardápio</a></li>
+                        <li><a href="cart.html" data-i18n="cart">Carrinho</a></li>
+                        <li><a href="orders.html" data-i18n="orders">Pedidos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="contact">Contato</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> (11) 1234-5678</li>
+                        <li><i class="fas fa-envelope"></i> contato@foodorder.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> São Paulo, SP</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FoodOrder. <span data-i18n="all_rights">Todos os direitos reservados.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Login -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeLoginModal">&times;</span>
+            <h2 data-i18n="login">Entrar</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail" data-i18n="email">E-mail</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword" data-i18n="password">Senha</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" data-i18n="login">Entrar</button>
+                <p class="form-footer">
+                    <span data-i18n="no_account">Não tem uma conta?</span>
+                    <a href="register.html" data-i18n="register">Registre-se</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast de Notificação -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Scripts JavaScript -->
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

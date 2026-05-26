@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - FoodOrder</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-utensils"></i>
+                        <span>FoodOrder</span>
+                    </a>
+                </div>
+                
+                <div class="header-controls">
+                    <button class="lang-btn" id="langBtn">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLang">PT</span>
+                    </button>
+                    <button class="theme-btn" id="themeBtn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Página de Registro -->
+    <main class="auth-page">
+        <div class="auth-container">
+            <h1 data-i18n="register">Registrar</h1>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName" data-i18n="name">Nome Completo</label>
+                    <input type="text" id="registerName" placeholder="Seu nome" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerEmail" data-i18n="email">E-mail</label>
+                    <input type="email" id="registerEmail" placeholder="seu@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerPhone" data-i18n="phone">Telefone</label>
+                    <input type="tel" id="registerPhone" placeholder="(11) 99999-9999">
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerPassword" data-i18n="password">Senha</label>
+                    <input type="password" id="registerPassword" placeholder="Mínimo 6 caracteres" required minlength="6">
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerConfirmPassword" data-i18n="password">Confirmar Senha</label>
+                    <input type="password" id="registerConfirmPassword" placeholder="Repita a senha" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerAddress" data-i18n="address">Endereço</label>
+                    <input type="text" id="registerAddress" placeholder="Rua, número, bairro">
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerCity" data-i18n="city">Cidade</label>
+                    <input type="text" id="registerCity" placeholder="Sua cidade">
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block" data-i18n="register">Registrar</button>
+                
+                <p class="form-footer">
+                    <span data-i18n="have_account">Já tem uma conta?</span>
+                    <a href="login.html" data-i18n="login">Entrar</a>
+                </p>
+            </form>
+        </div>
+    </main>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Scripts -->
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Configurar tema
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+            
+            const themeBtn = document.getElementById('themeBtn');
+            if (themeBtn) {
+                themeBtn.addEventListener('click', () => {
+                    document.body.classList.toggle('dark-mode');
+                    const isDark = document.body.classList.contains('dark-mode');
+                    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                    const icon = themeBtn.querySelector('i');
+                    if (icon) {
+                        icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

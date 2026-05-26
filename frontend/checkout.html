@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - FoodOrder</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-utensils"></i>
+                        <span>FoodOrder</span>
+                    </a>
+                </div>
+                
+                <nav class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link" data-i18n="home">Início</a>
+                    <a href="menu.html" class="nav-link" data-i18n="menu">Cardápio</a>
+                    <a href="cart.html" class="nav-link cart-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span data-i18n="cart">Carrinho</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <a href="orders.html" class="nav-link" id="ordersLink" style="display: none;">
+                        <i class="fas fa-receipt"></i>
+                        <span data-i18n="orders">Pedidos</span>
+                    </a>
+                    <a href="admin/dashboard.html" class="nav-link" id="adminLink" style="display: none;">
+                        <i class="fas fa-cog"></i>
+                        <span data-i18n="admin">Admin</span>
+                    </a>
+                </nav>
+                
+                <div class="header-controls">
+                    <button class="lang-btn" id="langBtn">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLang">PT</span>
+                    </button>
+                    <button class="theme-btn" id="themeBtn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="user-menu" id="userMenu">
+                        <button class="btn btn-outline" id="loginBtn" data-i18n="login">Entrar</button>
+                        <div class="user-info" id="userInfo" style="display: none;">
+                            <span id="userName">Usuário</span>
+                            <button class="btn btn-outline btn-sm" id="logoutBtn" data-i18n="logout">Sair</button>
+                        </div>
+                    </div>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content cart-page">
+        <div class="container">
+            <h1 data-i18n="checkout_title">Finalizar Pedido</h1>
+            
+            <div class="cart-container">
+                <!-- Formulário de Checkout -->
+                <div class="cart-items">
+                    <h3 class="mb-2">Dados de Entrega</h3>
+                    
+                    <form id="checkoutForm">
+                        <div class="form-group">
+                            <label for="customerName" data-i18n="name">Nome Completo</label>
+                            <input type="text" id="customerName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customerPhone" data-i18n="phone">Telefone</label>
+                            <input type="tel" id="customerPhone" placeholder="(11) 99999-9999" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="deliveryAddress" data-i18n="address">Endereço de Entrega</label>
+                            <input type="text" id="deliveryAddress" placeholder="Rua, número, bairro" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="deliveryCity" data-i18n="city">Cidade</label>
+                            <input type="text" id="deliveryCity" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label data-i18n="payment_method">Forma de Pagamento</label>
+                            <div class="payment-methods">
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="cash" checked>
+                                    <span><i class="fas fa-money-bill-wave"></i> Dinheiro</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="card">
+                                    <span><i class="fas fa-credit-card"></i> Cartão</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="pix">
+                                    <span><i class="fas fa-qrcode"></i> PIX</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="specialInstructions" data-i18n="special_instructions">Instruções Especiais</label>
+                            <textarea id="specialInstructions" rows="3" placeholder="Ex: Sem cebola, tocar na campainha, etc."></textarea>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Resumo do Pedido -->
+                <div class="cart-summary" id="orderSummary">
+                    <h3 data-i18n="cart_title">Resumo</h3>
+                    <div id="orderItemsSummary">
+                        <!-- Itens serão carregados via JavaScript -->
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="summarySubtotal">R$ 0,00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Taxa de Entrega:</span>
+                        <span id="summaryDelivery">R$ 5,00</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total:</span>
+                        <span id="summaryTotal">R$ 0,00</span>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary btn-block mt-3" onclick="placeOrder()" id="placeOrderBtn">
+                        <i class="fas fa-check"></i> Confirmar Pedido
+                    </button>
+                    <a href="cart.html" class="btn btn-outline btn-block mt-2">
+                        <i class="fas fa-arrow-left"></i> Voltar ao Carrinho
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Scripts -->
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        const API_URL = '../backend/api/';
+        const DELIVERY_FEE = 5.00;
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Verificar se há itens no carrinho
+            if (Cart.items.length === 0) {
+                window.location.href = 'menu.html';
+                return;
+            }
+            
+            // Verificar se está logado
+            if (!Auth.isLoggedIn()) {
+                I18n.showToast('Faça login para continuar', 'warning');
+                Auth.showLoginModal();
+                return;
+            }
+            
+            // Preencher formulário com dados do usuário
+            const user = Auth.getCurrentUser();
+            if (user) {
+                document.getElementById('customerName').value = user.name || '';
+                document.getElementById('customerPhone').value = user.phone || '';
+                document.getElementById('deliveryAddress').value = user.address || '';
+                document.getElementById('deliveryCity').value = user.city || '';
+            }
+            
+            // Renderizar resumo
+            renderOrderSummary();
+        });
+        
+        function renderOrderSummary() {
+            const itemsContainer = document.getElementById('orderItemsSummary');
+            const subtotal = Cart.getSubtotal();
+            const total = subtotal + DELIVERY_FEE;
+            
+            itemsContainer.innerHTML = Cart.items.map(item => `
+                <div class="summary-item">
+                    <span>${item.quantity}x ${item.name}</span>
+                    <span>R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}</span>
+                </div>
+            `).join('');
+            
+            document.getElementById('summarySubtotal').textContent = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+            document.getElementById('summaryDelivery').textContent = `R$ ${DELIVERY_FEE.toFixed(2).replace('.', ',')}`;
+            document.getElementById('summaryTotal').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
+        
+        async function placeOrder() {
+            const customerName = document.getElementById('customerName').value.trim();
+            const customerPhone = document.getElementById('customerPhone').value.trim();
+            const deliveryAddress = document.getElementById('deliveryAddress').value.trim();
+            const deliveryCity = document.getElementById('deliveryCity').value.trim();
+            const specialInstructions = document.getElementById('specialInstructions').value.trim();
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+            
+            // Validações
+            if (!customerName || !customerPhone || !deliveryAddress || !deliveryCity) {
+                I18n.showToast('Preencha todos os campos obrigatórios', 'error');
+                return;
+            }
+            
+            // Determinar restaurante (assumindo todos do mesmo restaurante)
+            const restaurantId = Cart.items[0]?.restaurant_id || 1;
+            
+            const subtotal = Cart.getSubtotal();
+            const total = subtotal + DELIVERY_FEE;
+            
+            // Preparar dados do pedido
+            const orderData = {
+                restaurant_id: restaurantId,
+                customer_name: customerName,
+                customer_phone: customerPhone,
+                delivery_address: deliveryAddress,
+                city: deliveryCity,
+                subtotal: subtotal,
+                delivery_fee: DELIVERY_FEE,
+                total: total,
+                payment_method: paymentMethod,
+                special_instructions: specialInstructions,
+                items: Cart.items.map(item => ({
+                    id: item.id,
+                    name: item.name,
+                    price: item.price,
+                    quantity: item.quantity
+                }))
+            };
+            
+            // Botão de loading
+            const placeOrderBtn = document.getElementById('placeOrderBtn');
+            placeOrderBtn.disabled = true;
+            placeOrderBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processando...';
+            
+            try {
+                const response = await fetch(API_URL + 'orders.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderData)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    I18n.showToast('Pedido realizado com sucesso!', 'success');
+                    
+                    // Limpar carrinho
+                    Cart.clearCart();
+                    
+                    // Redirecionar para página de pedidos
+                    setTimeout(() => {
+                        window.location.href = 'orders.html';
+                    }, 2000);
+                } else {
+                    I18n.showToast(data.message || 'Erro ao realizar pedido', 'error');
+                    placeOrderBtn.disabled = false;
+                    placeOrderBtn.innerHTML = '<i class="fas fa-check"></i> Confirmar Pedido';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                I18n.showToast('Erro de conexão', 'error');
+                placeOrderBtn.disabled = false;
+                placeOrderBtn.innerHTML = '<i class="fas fa-check"></i> Confirmar Pedido';
+            }
+        }
+    </script>
+</body>
+</html>

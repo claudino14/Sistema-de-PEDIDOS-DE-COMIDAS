@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FoodOrder</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-utensils"></i>
+                        <span>FoodOrder</span>
+                    </a>
+                </div>
+                
+                <div class="header-controls">
+                    <button class="lang-btn" id="langBtn">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLang">PT</span>
+                    </button>
+                    <button class="theme-btn" id="themeBtn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Página de Login -->
+    <main class="auth-page">
+        <div class="auth-container">
+            <h1 data-i18n="login">Entrar</h1>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail" data-i18n="email">E-mail</label>
+                    <input type="email" id="loginEmail" placeholder="seu@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword" data-i18n="password">Senha</label>
+                    <input type="password" id="loginPassword" placeholder="Sua senha" required>
+                </div>
+                
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="rememberMe">
+                        <span data-i18n="remember">Lembrar de mim</span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block" data-i18n="login">Entrar</button>
+                
+                <p class="form-footer">
+                    <a href="#" id="forgotPasswordLink" data-i18n="forgot_password">Esqueceu a senha?</a>
+                </p>
+                
+                <p class="form-footer">
+                    <span data-i18n="no_account">Não tem uma conta?</span>
+                    <a href="register.html" data-i18n="register">Registre-se</a>
+                </p>
+            </form>
+            
+            <!-- Demo Accounts -->
+            <div class="mt-3">
+                <p class="text-center" style="color: var(--text-secondary); font-size: 0.875rem;">
+                    <strong>Demo:</strong><br>
+                    Admin: admin@foodorder.com / admin123<br>
+                    Cliente: joao.silva@email.com / cliente123
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Recuperação de Senha -->
+    <div class="modal" id="forgotPasswordModal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeForgotPasswordModal">&times;</span>
+            <h2 data-i18n="reset_password">Redefinir Senha</h2>
+            <form id="forgotPasswordForm">
+                <div class="form-group">
+                    <label for="forgotEmail" data-i18n="email">E-mail</label>
+                    <input type="email" id="forgotEmail" placeholder="seu@email.com" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" data-i18n="submit">Enviar</button>
+                <p class="form-footer">
+                    <a href="#" id="backToLogin" data-i18n="login">Voltar para Login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Scripts -->
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Configurar tema
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+            
+            const themeBtn = document.getElementById('themeBtn');
+            if (themeBtn) {
+                themeBtn.addEventListener('click', () => {
+                    document.body.classList.toggle('dark-mode');
+                    const isDark = document.body.classList.contains('dark-mode');
+                    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                    const icon = themeBtn.querySelector('i');
+                    if (icon) {
+                        icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+                    }
+                });
+            }
+            
+            // Modal de recuperação de senha
+            const forgotPasswordModal = document.getElementById('forgotPasswordModal');
+            const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+            const closeForgotPasswordModal = document.getElementById('closeForgotPasswordModal');
+            const backToLogin = document.getElementById('backToLogin');
+            
+            if (forgotPasswordLink) {
+                forgotPasswordLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    forgotPasswordModal.classList.add('active');
+                });
+            }
+            
+            if (closeForgotPasswordModal) {
+                closeForgotPasswordModal.addEventListener('click', () => {
+                    forgotPasswordModal.classList.remove('active');
+                });
+            }
+            
+            if (backToLogin) {
+                backToLogin.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    forgotPasswordModal.classList.remove('active');
+                });
+            }
+            
+            if (forgotPasswordModal) {
+                forgotPasswordModal.addEventListener('click', (e) => {
+                    if (e.target === forgotPasswordModal) {
+                        forgotPasswordModal.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Formulário de recuperação de senha
+            const forgotPasswordForm = document.getElementById('forgotPasswordForm');
+            if (forgotPasswordForm) {
+                forgotPasswordForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const email = document.getElementById('forgotEmail').value;
+                    
+                    try {
+                        const response = await fetch('../backend/api/auth.php', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ action: 'forgot_password', email: email })
+                        });
+                        
+                        const data = await response.json();
+                        
+                        if (data.success) {
+                            I18n.showToast(data.message, 'success');
+                            forgotPasswordModal.classList.remove('active');
+                            forgotPasswordForm.reset();
+                        } else {
+                            I18n.showToast(data.message, 'error');
+                        }
+                    } catch (error) {
+                        I18n.showToast('Erro de conexão', 'error');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
